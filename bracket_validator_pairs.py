@@ -1,0 +1,77 @@
+import subprocess
+import pathlib
+
+cpp_code = """
+#include <array>
+#include <string>
+#include <utility>
+#include <vector>
+
+constexpr std::array<std::pair<char, char>, 3> bracket_pairs{{
+    {'(', ')'},
+    {'[', ']'},
+    {'{', '}'},
+}};
+
+bool bracket_validator(const std::string &s)
+{
+    // Every opener pushes the closer it expects; every closer must match
+    // the most recent closer still waiting.
+    std::vector<char> expected_closers{};
+
+    for (char c : s)
+    {
+        for (const auto &[opener, closer] : bracket_pairs)
+        {
+            if (c == opener)
+            {
+                expected_closers.push_back(closer);
+                break;
+            }
+            if (c == closer)
+            {
+                if (expected_closers.empty() || expected_closers.back() != closer)
+                    return false;
+                expected_closers.pop_back();
+                break;
+            }
+        }
+    }
+
+    return expected_closers.empty(); // anything left over was never closed
+}
+
+// Exit code: 0 = balanced, 1 = not balanced
+int main(int argc, char **argv)
+{
+    std::string input{};
+    for (int i = 1; i < argc; ++i)
+        input += argv[i];
+
+    if (bracket_validator(input))
+        return 0;
+    else
+        return 1;
+}
+
+"""
+
+def bracket_validator(s: str) -> bool:
+    compiler = "clang++"
+    executable = "./a.out"
+    file_name = "main.cpp"
+
+    pathlib.Path(file_name).write_text(cpp_code)
+    subprocess.run([compiler, file_name])
+    status = subprocess.run([executable, s])
+    return status.returncode == 0
+
+if __name__ == "__main__":
+  print(bracket_validator("()")) #True
+  print(bracket_validator("()[]{}")) #True
+  print(bracket_validator("(]")) #False
+  print(bracket_validator("([)]")) #False
+  print(bracket_validator("{[]}")) #True
+  print(bracket_validator("hello(world)")) #True
+  print(bracket_validator("((())")) #False
+  print(bracket_validator("")) #True
