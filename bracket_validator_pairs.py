@@ -38,17 +38,21 @@ bool bracket_validator(const std::string &s)
         }
     }
 
-    return expected_closers.empty(); // anything left over was never closed
+    if (!expected_closers.empty())
+        return false;
+    else
+        return true;
 }
 
 // Exit code: 0 = balanced, 1 = not balanced
 int main(int argc, char **argv)
 {
-    std::string input{};
-    for (int i = 1; i < argc; ++i)
-        input += argv[i];
+    std::string args{};
 
-    if (bracket_validator(input))
+    while(*++argv)
+        args += *argv;
+
+    if (bracket_validator(args))
         return 0;
     else
         return 1;
@@ -60,9 +64,10 @@ def bracket_validator(s: str) -> bool:
     compiler = "clang++"
     executable = "./a.out"
     file_name = "main.cpp"
+    flags = "-std=c++17"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     status = subprocess.run([executable, s])
     return status.returncode == 0
 
