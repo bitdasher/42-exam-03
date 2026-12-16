@@ -39,7 +39,7 @@ def pattern_tracker(text: str) -> int:
     compiler = "clang"
 
     pathlib.Path(file_name).write_text(c_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, file_name], check=True)
     result = subprocess.run([executable, text])
     returncode = result.returncode
     return returncode

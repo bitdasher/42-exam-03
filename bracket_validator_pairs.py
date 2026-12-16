@@ -8,7 +8,7 @@ cpp_code = """
 #include <utility>
 #include <vector>
 
-bool bracket_validator(const std::string &s)
+bool bracket_validator(const std::string &str)
 {
     // Every opener pushes the closer it expects; every closer must match
     // the most recent closer still waiting.
@@ -19,17 +19,18 @@ bool bracket_validator(const std::string &s)
     }};
     std::vector<char> expected_closers{};
 
-    for (char c : s)
+    for (char chr : str)
     {
         for (const auto &[opener, closer] : bracket_pairs)
         {
-            if (c == opener)
+            if (chr == opener)
             {
                 expected_closers.push_back(closer);
                 break;
             }
-            if (c == closer)
+            if (chr == closer)
             {
+                //std::vector .back() is the reference to the last element
                 if (expected_closers.empty() || expected_closers.back() != closer)
                     return false;
                 expected_closers.pop_back();
@@ -67,7 +68,7 @@ def bracket_validator(s: str) -> bool:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     status = subprocess.run([executable, s])
     return status.returncode == 0
 

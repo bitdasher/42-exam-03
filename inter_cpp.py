@@ -40,7 +40,7 @@ def inter(s1: str, s2: str) -> str:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     result = subprocess.run([executable, s1, s2], capture_output=True, text=True)
     stdout = result.stdout
     return stdout

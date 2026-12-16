@@ -41,7 +41,7 @@ def hidenp(small: str, big: str) -> bool:
     compiler = "clang"
 
     pathlib.Path(file_name).write_text(c_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, file_name], check=True)
     result = subprocess.run([executable, small, big])
     returncode = result.returncode
     return returncode == 1

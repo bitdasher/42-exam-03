@@ -76,7 +76,7 @@ def number_base_converter(number: str, from_base: int, to_base: int) -> str:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     result = subprocess.run([executable, number, str(from_base), str(to_base)], capture_output=True, text=True)
     stdout = result.stdout
     return stdout

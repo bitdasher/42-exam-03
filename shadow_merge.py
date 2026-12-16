@@ -52,7 +52,7 @@ def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name, flags])
+    subprocess.run([compiler, flags, file_name, flags], check=True)
     cmd_args = [
         executable,
         str(len(list1)),

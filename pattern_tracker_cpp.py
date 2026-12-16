@@ -36,7 +36,7 @@ def pattern_tracker(text: str) -> int:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     result = subprocess.run([executable, text])
     returncode = result.returncode
     return returncode

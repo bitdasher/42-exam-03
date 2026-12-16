@@ -59,7 +59,7 @@ def cryptic_sorter(strings: list[str]) -> list[str]:
     flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, flags, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     result = subprocess.run([executable] + strings, capture_output=True, text=True)
     stdout = result.stdout
     return stdout.splitlines()
