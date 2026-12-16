@@ -3,29 +3,38 @@ import subprocess
 import pathlib
 
 cpp_code = r"""
+#include <array>
 #include <numeric>
 #include <string>
+#include <utility>
 
 std::string bracket_validator(std::string stack, char current_character)
 {
-    static const std::string openers = "([{", closers = ")]}";
+    constexpr std::array<std::pair<char, char>, 3> bracket_pairs{{
+        {'(', ')'},
+        {'[', ']'},
+        {'{', '}'},
+    }};
 
     if (stack == "#")
         return "#";
 
-    if (openers.find(current_character) != std::string::npos)
+    for (const auto& [opener, closer] : bracket_pairs)
     {
-        stack.push_back(current_character);
-        return stack;
-    }
+        if (current_character == opener)
+        {
+            stack.push_back(current_character);
+            return stack;
+        }
 
-    int closers_index = closers.find(current_character);
-    if (closers_index != std::string::npos)
-    {
-        if (stack.empty() || openers.find(stack.back()) != closers_index)
-            return "#";
-        else
+        if (current_character == closer)
+        {
+            if (stack.empty() || stack.back() != opener)
+                return "#";
+
             stack.pop_back();
+            return stack;
+        }
     }
 
     return stack;
@@ -59,9 +68,10 @@ def bracket_validator(s: str) -> bool:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++17"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name], check=True)
     result = subprocess.run([executable, s])
     returncode = result.returncode
     return returncode == 0

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import subprocess
 import pathlib
 
@@ -7,16 +8,15 @@ cpp_code = """
 #include <utility>
 #include <vector>
 
-constexpr std::array<std::pair<char, char>, 3> bracket_pairs{{
-    {'(', ')'},
-    {'[', ']'},
-    {'{', '}'},
-}};
-
 bool bracket_validator(const std::string &s)
 {
     // Every opener pushes the closer it expects; every closer must match
     // the most recent closer still waiting.
+    constexpr std::array<std::pair<char, char>, 3> bracket_pairs{{
+        {'(', ')'},
+        {'[', ']'},
+        {'{', '}'},
+    }};
     std::vector<char> expected_closers{};
 
     for (char c : s)
@@ -47,17 +47,17 @@ bool bracket_validator(const std::string &s)
 // Exit code: 0 = balanced, 1 = not balanced
 int main(int argc, char **argv)
 {
-    std::string args{};
-
-    while(*++argv)
-        args += *argv;
-
-    if (bracket_validator(args))
+    if (argc < 2)
         return 0;
     else
-        return 1;
+    {
+        std::string str = *++argv;
+        if (bracket_validator(str))
+            return 0;
+        else
+            return 1;
+    }
 }
-
 """
 
 def bracket_validator(s: str) -> bool:
