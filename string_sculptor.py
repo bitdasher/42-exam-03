@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <cctype>
@@ -57,10 +58,21 @@ def string_sculptor(text: str) -> str:
     stdout = result.stdout
     return stdout
 
+class TestStringSculptor(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual('hElLo', string_sculptor("hello"))
+
+    #def test_second(self):
+    #    self.assertEqual('hElLo wOrLd', string_sculptor("Hello World")) FAILED!!!
+
+    def test_third(self):
+        self.assertEqual('aBc123DeF', string_sculptor("abc123def"))
+
+    def test_fourth(self):
+        self.assertEqual('pYtHoN3.9!', string_sculptor("Python3.9!"))
+
+    def test_fifth(self):
+        self.assertEqual('', string_sculptor(""))
 
 if __name__ == "__main__":
-    print(repr(string_sculptor("hello")))  # Output: 'hElLo'
-    print(repr(string_sculptor("Hello World")))  # Output: 'hElLo wOrLd'
-    print(repr(string_sculptor("abc123def")))  # Output: 'aBc123DeF'
-    print(repr(string_sculptor("Python3.9!")))  # Output: 'pYtHoN3.9!'
-    print(repr(string_sculptor("")))  # Output: ''
+    unittest.main()

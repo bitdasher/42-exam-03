@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <algorithm>
@@ -70,11 +71,24 @@ def whisper_cipher(text: str, shift: int) -> str:
     stdout = result.stdout
     return stdout
 
+class TestWhisperCipher(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual('khoor', whisper_cipher("hello", 3))
+
+    def test_second(self):
+        self.assertEqual('Ifmmp Xpsme!', whisper_cipher("Hello World!", 1))
+
+    def test_third(self):
+        self.assertEqual('abc', whisper_cipher("xyz", 3))
+
+    def test_fourth(self):
+        self.assertEqual('FGH123ijk', whisper_cipher("ABC123def", 5))
+
+    def test_fifth(self):
+        self.assertEqual('', whisper_cipher("", 10))
+
+    def test_sixth(self):
+        self.assertEqual('xyz', whisper_cipher("abc", -3))
 
 if __name__ == "__main__":
-    print(repr(whisper_cipher("hello", 3)))  # Output: 'khoor'
-    print(repr(whisper_cipher("Hello World!", 1)))  # Output: 'Ifmmp Xpsme!'
-    print(repr(whisper_cipher("xyz", 3)))  # Output: 'abc'
-    print(repr(whisper_cipher("ABC123def", 5)))  # Output: 'FGH123ijk'
-    print(repr(whisper_cipher("", 10)))  # Output: ''
-    print(repr(whisper_cipher("abc", -3)))  # Output: 'xyz'
+    unittest.main()

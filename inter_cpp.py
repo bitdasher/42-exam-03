@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <algorithm>
@@ -45,10 +46,21 @@ def inter(s1: str, s2: str) -> str:
     stdout = result.stdout
     return stdout
 
+class TestInter(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual('lo', inter("hello", "world"))
+
+    def test_second(self):
+        self.assertEqual('ban', inter("banana", "band"))
+
+    def test_third(self):
+        self.assertEqual('bc', inter("abcabc", "bc"))
+
+    def test_fourth(self):
+        self.assertEqual('', inter("abc", "xyz"))
+
+    def test_fifth(self):
+        self.assertEqual('', inter("", "abc"))
 
 if __name__ == "__main__":
-    print(repr(inter("hello", "world")))  # Output: 'lo'
-    print(repr(inter("banana", "band")))  # Output: 'ban'
-    print(repr(inter("abcabc", "bc")))  # Output: 'bc'
-    print(repr(inter("abc", "xyz")))  # Output: ''
-    print(repr(inter("", "abc")))  # Output: ''
+    unittest.main()

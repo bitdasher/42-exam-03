@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <algorithm>
@@ -66,10 +67,21 @@ def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:
     stdout = result.stdout.split()
     return list(map(int, stdout))
 
+class TestShadowMerge(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual([1, 2, 3, 4, 5, 6], shadow_merge([1, 3, 5], [2, 4, 6]))
+
+    def test_second(self):
+        self.assertEqual([1, 2, 3, 4, 5, 6], shadow_merge([1, 2, 3], [4, 5, 6]))
+
+    def test_third(self):
+        self.assertEqual([1, 2, 3, 4], shadow_merge([1], [2, 3, 4]))
+
+    def test_fourth(self):
+        self.assertEqual([1, 2, 3], shadow_merge([], [1, 2, 3]))
+
+    def test_fifth(self):
+        self.assertEqual([1, 1, 1, 2, 3, 3], shadow_merge([1, 1, 2], [1, 3, 3]))
 
 if __name__ == "__main__":
-    print(shadow_merge([1, 3, 5], [2, 4, 6]))  # Output: [1, 2, 3, 4, 5, 6]
-    print(shadow_merge([1, 2, 3], [4, 5, 6]))  # Output: [1, 2, 3, 4, 5, 6]
-    print(shadow_merge([1], [2, 3, 4]))  # Output: [1, 2, 3, 4]
-    print(shadow_merge([], [1, 2, 3]))  # Output: [1, 2, 3]
-    print(shadow_merge([1, 1, 2], [1, 3, 3]))  # Output: [1, 1, 1, 2, 3, 3]
+    unittest.main()

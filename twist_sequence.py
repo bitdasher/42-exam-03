@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <algorithm>
@@ -51,10 +52,21 @@ def twist_sequence(arr: list[int], k: int) -> list[int]:
     sequence = list(map(int, stdout.split()))
     return sequence
 
+class TestTwistSequence(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual([4, 5, 1, 2, 3], twist_sequence([1, 2, 3, 4, 5], 2))
+
+    def test_second(self):
+        self.assertEqual([3, 1, 2], twist_sequence([1, 2, 3], 1))
+
+    def test_third(self):
+        self.assertEqual([1, 2, 3, 4], twist_sequence([1, 2, 3, 4], 0))
+
+    def test_fourth(self):
+        self.assertEqual([2, 3, 1], twist_sequence([1, 2, 3], 5))
+
+    def test_fifth(self):
+        self.assertEqual([], twist_sequence([], 3))
 
 if __name__ == "__main__":
-    print(twist_sequence([1, 2, 3, 4, 5], 2))  # Output: [4, 5, 1, 2, 3]
-    print(twist_sequence([1, 2, 3], 1))  # Output: [3, 1, 2]
-    print(twist_sequence([1, 2, 3, 4], 0))  # Output: [1, 2, 3, 4]
-    print(twist_sequence([1, 2, 3], 5))  # Output: [2, 3, 1]
-    print(twist_sequence([], 3))  # Output: []
+    unittest.main()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <iostream>
@@ -64,8 +65,21 @@ def cryptic_sorter(strings: list[str]) -> list[str]:
     stdout = result.stdout
     return stdout.splitlines()
 
+class TestCrypticSorter(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(["cat", "dog", "apple", "banana", "elephant"], cryptic_sorter(["apple", "cat", "banana", "dog", "elephant"]))
+
+    def test_second(self):
+        self.assertEqual(["aaa", "AAA", "bbb", "BBB"], cryptic_sorter(["aaa", "bbb", "AAA", "BBB"]))
+
+    def test_third(self):
+        self.assertEqual(["hi", "test", "hello", "world"], cryptic_sorter(["hello", "world", "hi", "test"]))
+
+    def test_fourth(self):
+        self.assertEqual([], cryptic_sorter([]))
+
+    def test_fifth(self):
+        self.assertEqual([""], cryptic_sorter([""]))
 
 if __name__ == "__main__":
-    print(cryptic_sorter(["apple", "cat", "banana", "dog", "elephant"]))
-    print(cryptic_sorter(["aaa", "bbb", "AAA", "BBB"]))
-    print(cryptic_sorter(["hello", "world", "hi", "test"]))
+    unittest.main()

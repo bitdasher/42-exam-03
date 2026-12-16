@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <iostream>
@@ -81,16 +82,33 @@ def number_base_converter(number: str, from_base: int, to_base: int) -> str:
     stdout = result.stdout
     return stdout
 
+class TestAtoiBase(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual("10", number_base_converter("1010", 2, 10))
+
+    def test_second(self):
+        self.assertEqual("255", number_base_converter("FF", 16, 10))
+
+    def test_third(self):
+        self.assertEqual("FF", number_base_converter("255", 10, 16))
+
+    def test_fourth(self):
+        self.assertEqual("1111011", number_base_converter("123", 10, 2))
+
+    def test_fifth(self):
+        self.assertEqual("35", number_base_converter("Z", 36, 10))
+
+    def test_sixth(self):
+        self.assertEqual("Z", number_base_converter("35", 10, 36))
+
+    def test_seventh(self):
+        self.assertEqual("ERROR", number_base_converter("123", 1, 10))
+
+    def test_eighth(self):
+        self.assertEqual("ERROR", number_base_converter("G", 16, 10))
+
+    def test_nineth(self):
+        self.assertEqual("-10", number_base_converter("  \t-1010", 2, 10))
 
 if __name__ == "__main__":
-    print(number_base_converter("1010", 2, 10))  # Expected: "10"
-    print(number_base_converter("FF", 16, 10))  # Expected: "255"
-    print(number_base_converter("255", 10, 16))  # Expected: "FF"
-    print(number_base_converter("123", 10, 2))  # Expected: "1111011"
-    print(number_base_converter("Z", 36, 10))  # Expected: "35"
-    print(number_base_converter("35", 10, 36))  # Expected: "Z"
-    print(number_base_converter("123", 1, 10))  # Expected: "ERROR"
-    print(number_base_converter("G", 16, 10))  # Expected: "ERROR"
-    print(
-        number_base_converter("  \t-1010", 2, 10)
-    )  # Expected: "-10" (Testing the atoi_base robustness!)
+    unittest.main()

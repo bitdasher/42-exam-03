@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
-cpp_code = """
+cpp_code = r"""
 #include <array>
 #include <string>
 #include <utility>
@@ -72,12 +73,30 @@ def bracket_validator(s: str) -> bool:
     status = subprocess.run([executable, s])
     return status.returncode == 0
 
+class TestBracketValidator(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(True, bracket_validator("()"))
+
+    def test_second(self):
+        self.assertEqual(True, bracket_validator("()[]{}"))
+
+    def test_third(self):
+        self.assertEqual(False, bracket_validator("(]"))
+
+    def test_fourth(self):
+        self.assertEqual(False, bracket_validator("([)]"))
+
+    def test_fifth(self):
+        self.assertEqual(True, bracket_validator("{[]}"))
+
+    def test_sixth(self):
+        self.assertEqual(True, bracket_validator("hello(world)"))
+
+    def test_seventh(self):
+        self.assertEqual(False, bracket_validator("((())"))
+
+    def test_eighth(self):
+        self.assertEqual(True, bracket_validator(""))
+
 if __name__ == "__main__":
-  print(bracket_validator("()")) #True
-  print(bracket_validator("()[]{}")) #True
-  print(bracket_validator("(]")) #False
-  print(bracket_validator("([)]")) #False
-  print(bracket_validator("{[]}")) #True
-  print(bracket_validator("hello(world)")) #True
-  print(bracket_validator("((())")) #False
-  print(bracket_validator("")) #True
+    unittest.main()

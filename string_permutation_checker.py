@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <iostream>
@@ -39,13 +40,30 @@ def string_permutation_checker(s1: str, s2: str) -> bool:
     stdout = result.returncode
     return stdout == 1
 
+class TestStringPermutation(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(True, string_permutation_checker("abc", "bca"))
+
+    def test_second(self):
+        self.assertEqual(False, string_permutation_checker("abc", "def"))
+
+    def test_third(self):
+        self.assertEqual(True, string_permutation_checker("listen", "silent"))
+
+    def test_fourth(self):
+        self.assertEqual(False, string_permutation_checker("hello", "bello"))
+
+    def test_fifth(self):
+        self.assertEqual(True, string_permutation_checker("", ""))
+
+    def test_sixth(self):
+        self.assertEqual(False, string_permutation_checker("a", ""))
+
+    def test_seventh(self):
+        self.assertEqual(False, string_permutation_checker("Abc", "abc"))
+
+    def test_eighth(self):
+        self.assertEqual(True, string_permutation_checker("a gentleman", "elegant man"))
 
 if __name__ == "__main__":
-    print(string_permutation_checker("abc", "bca"))  # Output: True
-    print(string_permutation_checker("abc", "def"))  # Output: False
-    print(string_permutation_checker("listen", "silent"))  # Output: True
-    print(string_permutation_checker("hello", "bello"))  # Output: False
-    print(string_permutation_checker("", ""))  # Output: True
-    print(string_permutation_checker("a", ""))  # Output: False
-    print(string_permutation_checker("Abc", "abc"))  # Output: False
-    print(string_permutation_checker("a gentleman", "elegant man"))  # Output: True
+    unittest.main()

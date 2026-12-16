@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <iostream>
@@ -76,10 +77,21 @@ def mirror_matrix(matrix: list[list[int]]) -> list[list[int]]:
             mirrored.append(numbers)
     return mirrored
 
+class TestMirrorMatrix(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual([[3,2,1],[6,5,4]], mirror_matrix([[1, 2, 3], [4, 5, 6]]))
+
+    def test_second(self):
+        self.assertEqual([[2,1],[4,3],[6,5]], mirror_matrix([[1, 2], [3, 4], [5, 6]]))
+
+    def test_third(self):
+        self.assertEqual([[7]], mirror_matrix([[7]]))
+
+    def test_fourth(self):
+        self.assertEqual([[4,3,2,1]], mirror_matrix([[1, 2, 3, 4]]))
+
+    def test_fifth(self):
+        self.assertEqual([[-2,-1],[-4,-3]], mirror_matrix([[-1, -2], [-3, -4]]))
 
 if __name__ == "__main__":
-    print(mirror_matrix([[1, 2, 3], [4, 5, 6]]))  # [[3,2,1],[6,5,4]]
-    print(mirror_matrix([[1, 2], [3, 4], [5, 6]]))  # [[2,1],[4,3],[6,5]]
-    print(mirror_matrix([[7]]))  # [[7]]
-    print(mirror_matrix([[1, 2, 3, 4]]))  # [[4,3,2,1]]
-    print(mirror_matrix([[-1, -2], [-3, -4]]))  # [[-2,-1],[-4,-3]]
+    unittest.main()

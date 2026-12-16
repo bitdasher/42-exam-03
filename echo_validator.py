@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <iostream>
@@ -60,12 +61,27 @@ def echo_validator(text: str) -> bool:
     returncode = result.returncode
     return returncode == 1
 
+class TestEchoValidator(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(True, echo_validator("racecar"))
+
+    def test_second(self):
+        self.assertEqual(True, echo_validator("A man a plan a canal Panama"))
+
+    def test_third(self):
+        self.assertEqual(False, echo_validator("race a car"))
+
+    def test_fourth(self):
+        self.assertEqual(True, echo_validator("Was it a car or a cat I saw"))
+
+    def test_fifth(self):
+        self.assertEqual(False, echo_validator("hello"))
+
+    def test_sixth(self):
+        self.assertEqual(True, echo_validator("Madam Im Adam"))
+
+    def test_seventh(self):
+        self.assertEqual(False, echo_validator(""))
 
 if __name__ == "__main__":
-    print(echo_validator("racecar"))  # True
-    print(echo_validator("A man a plan a canal Panama"))  # True
-    print(echo_validator("race a car"))  # False
-    print(echo_validator("Was it a car or a cat I saw"))  # True
-    print(echo_validator("hello"))  # False
-    print(echo_validator("Madam Im Adam"))  # True
-    print(echo_validator(""))  # False
+    unittest.main()

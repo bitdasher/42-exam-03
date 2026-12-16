@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 cpp_code = r"""
 #include <algorithm>
@@ -57,13 +58,31 @@ def anagram(s1: str, s2: str) -> bool:
     returncode = result.returncode
     return returncode == 1
 
+class TestAnagram(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(True, anagram("listen", "silent"))
+
+    def test_second(self):
+        self.assertEqual(True, anagram("Triangle", "Integral"))
+
+    def test_third(self):
+        self.assertEqual(True, anagram("Dormitory", "Dirty Room"))
+
+    def test_fourth(self):
+        self.assertEqual(False, anagram("hello", "world"))
+
+    def test_fifth(self):
+        self.assertEqual(True, anagram("", ""))
+
+    def test_sixth(self):
+        self.assertEqual(False, anagram("abc", "abcc"))
+
+    def test_seventh(self):
+        self.assertEqual(True, anagram("a b", "BA"))
+
+    def test_eighth(self):
+        self.assertEqual(False, anagram("a!", "a"))
+
 
 if __name__ == "__main__":
-    print(anagram("listen", "silent"))  # Output: True
-    print(anagram("Triangle", "Integral"))  # Output: True
-    print(anagram("Dormitory", "Dirty Room"))  # Output: True
-    print(anagram("hello", "world"))  # Output: False
-    print(anagram("", ""))  # Output: True
-    print(anagram("abc", "abcc"))  # Output: False
-    print(anagram("a b", "BA"))  # Output: True
-    print(anagram("a!", "a"))  # Output: False
+    unittest.main()

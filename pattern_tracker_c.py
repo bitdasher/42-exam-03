@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 c_code = r"""
 #include <ctype.h>
@@ -44,12 +45,28 @@ def pattern_tracker(text: str) -> int:
     returncode = result.returncode
     return returncode
 
+class TestPatternTracker(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(2, pattern_tracker("123"))
+
+    def test_second(self):
+        self.assertEqual(2, pattern_tracker("12a34"))
+
+    def test_third(self):
+        self.assertEqual(0, pattern_tracker("987654321"))
+
+    def test_fourth(self):
+        self.assertEqual(7, pattern_tracker("01234567"))
+
+    def test_fifth(self):
+        self.assertEqual(0, pattern_tracker("abc"))
+
+    def test_sixth(self):
+        self.assertEqual(0, pattern_tracker("1a2b3c4"))
+
+    def test_seventh(self):
+        self.assertEqual(2, pattern_tracker("112233"))
+
 
 if __name__ == "__main__":
-    print(pattern_tracker("123"))  # 2
-    print(pattern_tracker("12a34"))  # 2
-    print(pattern_tracker("987654321"))  # 0
-    print(pattern_tracker("01234567"))  # 7
-    print(pattern_tracker("abc"))  # 0
-    print(pattern_tracker("1a2b3c4"))  # 0
-    print(pattern_tracker("112233"))  # 2
+    unittest.main()

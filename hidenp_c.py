@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import pathlib
+import unittest
 
 c_code = r"""
 #include <stdio.h>
@@ -46,12 +47,27 @@ def hidenp(small: str, big: str) -> bool:
     returncode = result.returncode
     return returncode == 1
 
+class TestHideNP(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(True, hidenp("abc", "a1b2c3"))
+
+    def test_second(self):
+        self.assertEqual(True, hidenp("ace", "abcde"))
+
+    def test_third(self):
+        self.assertEqual(False, hidenp("aec", "abcde"))
+
+    def test_fourth(self):
+        self.assertEqual(True, hidenp("", "abc"))
+
+    def test_fifth(self):
+        self.assertEqual(False, hidenp("abc", "ab"))
+
+    def test_sixth(self):
+        self.assertEqual(False, hidenp("aaaa", "aaa"))
+
+    def test_seventh(self):
+        self.assertEqual(True, hidenp("sing", "subsequence testing"))
 
 if __name__ == "__main__":
-    print(hidenp("abc", "a1b2c3"))  # Output: True
-    print(hidenp("ace", "abcde"))  # Output: True
-    print(hidenp("aec", "abcde"))  # Output: False
-    print(hidenp("", "abc"))  # Output: True
-    print(hidenp("abc", "ab"))  # Output: False
-    print(hidenp("aaaa", "aaa"))  # Output: False
-    print(hidenp("sing", "subsequence testing"))  # Output: True
+    unittest.main()
