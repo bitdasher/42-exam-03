@@ -64,7 +64,7 @@ def bracket_validator(s: str) -> bool:
     compiler = "clang++"
     executable = "./a.out"
     file_name = "main.cpp"
-    flags = "-std=c++17"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
     subprocess.run([compiler, flags, file_name])

@@ -49,9 +49,10 @@ def string_sculptor(text: str) -> str:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     result = subprocess.run([executable, text], capture_output=True, text=True)
     stdout = result.stdout
     return stdout

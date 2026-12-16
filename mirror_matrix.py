@@ -55,9 +55,10 @@ def mirror_matrix(matrix: list[list[int]]) -> list[list[int]]:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     command = [executable, str(len(matrix)), str(len(matrix[0]))]
 
     for row in matrix:

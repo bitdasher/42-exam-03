@@ -59,9 +59,10 @@ def whisper_cipher(text: str, shift: int) -> str:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code);
-    subprocess.call([compiler, file_name])
+    subprocess.call([compiler, flags, file_name])
     result = subprocess.run(
         [executable, text, str(shift)], capture_output=True, text=True
     )

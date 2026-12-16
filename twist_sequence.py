@@ -42,9 +42,10 @@ def twist_sequence(arr: list[int], k: int) -> list[int]:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     result = subprocess.run([executable, str(k), *map(str, arr)], capture_output=True, text=True)
     stdout = result.stdout
     sequence = list(map(int, stdout.split()))

@@ -40,9 +40,10 @@ def hidenp(small: str, big: str) -> bool:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     result = subprocess.run([executable, small, big])
     returncode = result.returncode
     return returncode == 1

@@ -49,9 +49,10 @@ def anagram(s1: str, s2: str) -> bool:
     file_name = "main.cpp"
     executable = "./a.out"
     compiler = "clang++"
+    flags = "-std=c++2b"
 
     pathlib.Path(file_name).write_text(cpp_code)
-    subprocess.run([compiler, file_name])
+    subprocess.run([compiler, flags, file_name])
     result = subprocess.run([executable, s1, s2])
     returncode = result.returncode
     return returncode == 1
