@@ -8,29 +8,41 @@ cpp_code = r"""
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <array>
 
 int vowel_count(const std::string& str)
 {
     int counter = 0;
     const std::string vowels = "aeiou";
+    
     for (auto chr : str)
-        if (vowels.find(std::tolower(chr)) != std::string::npos)
+        if (!vowels.contains(chr))
             counter++;
+    
     return counter;
 }
 
 bool cryptic_sort(const std::string& current_string, const std::string& next_string)
 {
+     
     if (next_string.size() != current_string.size())
         return next_string.size() > current_string.size();
 
-    for (auto it1 = current_string.begin(), it2 = next_string.begin();
-         it1 != current_string.end() && it2 != next_string.end();
-         ++it1, ++it2)
-        if (std::tolower(*it2) != std::tolower(*it1))
-            return std::tolower(*it2) > std::tolower(*it1);
-
-    return vowel_count(next_string) > vowel_count(current_string);
+    for (int i = 0; i < current_string.size(); ++i)
+    {
+        char current_str = std::tolower(current_string[i]);
+        char next_str = std::tolower(next_string[i]);
+        
+        if (current_str != next_str && next_str > current_str)
+            return true;
+        else
+            return false;
+    }
+    
+    if (vowel_count(next_string) > vowel_count(current_string))
+        return true;
+    else
+        return false;
 }
 
 int main(int argc, char** argv)
