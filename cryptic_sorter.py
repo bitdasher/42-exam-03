@@ -26,14 +26,20 @@ bool cryptic_sort(const std::string& current_string, const std::string& next_str
 {
      
     if (next_string.size() != current_string.size())
-        return next_string.size() > current_string.size();
-
+    {
+        
+	if (next_string.size() > current_string.size())
+		return true;
+	else
+		return false;
+    }
+	
     for (int i = 0; i < current_string.size(); ++i)
     {
-        char current_str = std::tolower(current_string[i]);
-        char next_str = std::tolower(next_string[i]);
+        char current_chr = std::tolower(current_string[i]);
+        char next_chr = std::tolower(next_string[i]);
         
-        if (current_str != next_str && next_str > current_str)
+        if (current_chr != next_chr && next_chr > current_chr)
             return true;
         else
             return false;
