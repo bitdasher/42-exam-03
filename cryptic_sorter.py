@@ -26,8 +26,7 @@ bool cryptic_sort(const std::string& current_string, const std::string& next_str
 {
      
     if (next_string.size() != current_string.size())
-    {
-        
+    {        
 	if (next_string.size() > current_string.size())
 		return true;
 	else
